@@ -1,0 +1,187 @@
+/* Archivo: public/css/style.css */
+
+/* Variables CSS para la paleta de colores temática */
+:root {
+    --color-primary: #4CAF50; /* Un verde vibrante para elementos principales */
+    --color-secondary: #8BC34A; /* Un verde mas suave para acentos */
+    --color-tertiary: #FFC107; /* Un amarillo para destacar */
+    --color-background: #F1F8E9; /* Fondo muy claro y suave */
+    --color-text-dark: #333; /* Color de texto oscuro */
+    --color-text-light: #fff; /* Color de texto claro */
+    --color-border: #c8e6c9; /* Color para bordes suaves */
+    --color-success: #4CAF50; /* Verde para mensajes de exito */
+    --color-danger: #F44336; /* Rojo para mensajes de error */
+    --color-button-bg: var(--color-primary);
+    --color-button-text: var(--color-text-light);
+}
+
+/* Estilos generales del cuerpo y tipografía */
+body {
+    font-family: 'Arial', sans-serif; /* Puedes cambiar a una fuente mas moderna si tienes una cargada */
+    line-height: 1.6;
+    margin: 0;
+    padding: 20px; /* Un padding general para que el contenido no toque los bordes */
+    background-color: var(--color-background); /* Usamos el color de fondo definido */
+    color: var(--color-text-dark); /* Usamos el color de texto principal */
+}
+
+/* Contenedor principal para centrar el contenido */
+.container {
+    max-width: 960px; /* Ancho maximo */
+    margin: 0 auto; /* Centra el contenedor */
+    padding: 20px;
+    background-color: #fff; /* Fondo blanco para el contenido principal */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Sombra suave */
+    border-radius: 8px; /* Bordes redondeados */
+}
+
+/* Estilos para encabezados */
+h1, h2, h3 {
+    color: var(--color-primary); /* Encabezados en color primario */
+    margin-bottom: 15px;
+}
+
+/* Estilos para enlaces */
+a {
+    color: var(--color-primary);
+    text-decoration: none; /* Sin subrayado por defecto */
+    transition: color 0.3s ease; /* Transicion suave al pasar el mouse */
+}
+
+a:hover {
+    color: var(--color-secondary); /* Cambia de color al pasar el mouse */
+    text-decoration: underline; /* Subrayado al pasar el mouse */
+}
+
+/* Estilos para listas no ordenadas (usadas en menus) */
+ul {
+    list-style: none; /* Sin puntos de lista */
+    padding: 0;
+    margin: 20px 0;
+}
+
+ul li {
+    margin-bottom: 10px;
+}
+
+ul li a {
+    display: inline-block; /* Para que el padding funcione bien */
+    background-color: var(--color-primary);
+    color: var(--color-button-text);
+    padding: 10px 15px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+ul li a:hover {
+    background-color: var(--color-secondary);
+    text-decoration: none; /* Sin subrayado en los enlaces de boton */
+}
+
+
+/* Estilos para botones */
+button[type="submit"],
+input[type="submit"],
+button {
+    background-color: var(--color-button-bg);
+    color: var(--color-button-text);
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+}
+
+button[type="submit"]:hover,
+input[type="submit"]:hover,
+button:hover {
+    background-color: var(--color-secondary);
+}
+
+/* Estilos basicos para formularios */
+.campo {
+    margin-bottom: 15px;
+}
+
+.campo label {
+    display: block; /* Etiqueta en su propia linea */
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: var(--color-text-dark);
+}
+
+.campo input[type="text"],
+.campo input[type="email"],
+.campo input[type="password"],
+.campo input[type="number"],
+.campo select,
+.campo textarea {
+    width: 100%; /* Ocupa todo el ancho disponible */
+    padding: 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    box-sizing: border-box; /* Incluye padding y borde en el ancho total */
+    font-size: 1rem;
+}
+
+.campo input[type="text"]:focus,
+.campo input[type="email"]:focus,
+.campo input[type="password"]:focus,
+.campo input[type="number"]:focus,
+.campo select:focus,
+.campo textarea:focus {
+    border-color: var(--color-primary); /* Borde de color primario al enfocar */
+    outline: none; /* Elimina el contorno por defecto */
+    box-shadow: 0 0 5px rgba(76, 175, 80, 0.3); /* Sombra suave al enfocar */
+}
+
+/* Estilos para mensajes de alerta (exito y error) */
+.alert-success {
+    background-color: #d4edda; /* Fondo verde claro */
+    color: #155724; /* Texto verde oscuro */
+    border: 1px solid #c3e6cb; /* Borde verde */
+    padding: 10px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+}
+
+.alert-danger {
+    background-color: #f8d7da; /* Fondo rojo claro */
+    color: #721c24; /* Texto rojo oscuro */
+    border: 1px solid #f5c6cb; /* Borde rojo */
+    padding: 10px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+}
+
+/* Estilo basico para tablas */
+table {
+    width: 100%;
+    border-collapse: collapse; /* Elimina el espacio entre bordes de celdas */
+    margin-top: 20px;
+}
+
+table th, table td {
+    border: 1px solid var(--color-border);
+    padding: 10px;
+    text-align: left;
+}
+
+table th {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    font-weight: bold;
+}
+
+table tbody tr:nth-child(even) {
+    background-color: #f2f2f2; /* Color de fondo para filas pares */
+}
+
+/* Estilos para el pie de pagina */
+footer {
+    margin-top: 40px;
+    text-align: center;
+    color: #777;
+    font-size: 0.9rem;
+}
